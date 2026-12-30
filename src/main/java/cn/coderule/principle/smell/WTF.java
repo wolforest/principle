@@ -13,7 +13,8 @@ import java.lang.annotation.Target;
  *
  * <p>Use it to flag the exact place that needs clarification and record the reader's
  * question in {@link #question()}. The purpose is not to blame the author, but to
- * surface ambiguities that should be renamed, simplified, or documented.
+ * surface ambiguities that should be renamed, simplified, or documented. All members
+ * are optional, so a bare {@code @WTF} can simply mark the spot.
  *
  * <p>Example:
  * <pre>{@code
@@ -44,12 +45,12 @@ import java.lang.annotation.Target;
 @Documented
 public @interface WTF {
     /**
-     * The question a reader would ask about this code. Required, to avoid an
-     * empty marker that carries no useful information.
+     * The question a reader would ask about this code. Optional; when left
+     * empty, {@link #reason()} can carry the explanation instead.
      *
-     * @return the question a reader would ask
+     * @return the question a reader would ask, or an empty string if none was provided
      */
-    String question();
+    String question() default "";
 
     /**
      * Explains why this code is confusing.
