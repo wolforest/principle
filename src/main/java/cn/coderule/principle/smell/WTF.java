@@ -18,7 +18,10 @@ import java.lang.annotation.Target;
  * @WTF(
  *     question = "Why does this loop also mutate the input list?",
  *     reason = "The side effect is not obvious from the method name",
- *     suggestion = "Return a new list or rename the method to make the mutation explicit",
+ *     suggestions = {
+ *         "Return a new list",
+ *         "Rename the method to make the mutation explicit"
+ *     },
  *     severity = WTF.Level.HIGH,
  *     category = WTF.SmellType.SIDE_EFFECT
  * )
@@ -56,9 +59,9 @@ public @interface WTF {
     /**
      * Suggests how the code could be improved, such as renaming, splitting, or documenting it.
      *
-     * @return the suggestion, or an empty string if none was provided
+     * @return the suggestions, or an empty array if none were provided
      */
-    String suggestion() default "";
+    String[] suggestions() default {};
 
     /**
      * Indicates how severe the issue is.
