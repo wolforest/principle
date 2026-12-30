@@ -1,5 +1,7 @@
 package cn.coderule.principle.smell;
 
+import cn.coderule.principle.core.Level;
+import cn.coderule.principle.core.SmellType;
 import java.lang.annotation.Documented;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
@@ -22,8 +24,8 @@ import java.lang.annotation.Target;
  *         "Return a new list",
  *         "Rename the method to make the mutation explicit"
  *     },
- *     severity = WTF.Level.HIGH,
- *     category = WTF.SmellType.SIDE_EFFECT
+ *     severity = Level.HIGH,
+ *     category = SmellType.SIDE_EFFECT
  * )
  * public void process(List<Item> items) { ... }
  * }</pre>
@@ -76,28 +78,4 @@ public @interface WTF {
      * @return the smell category, defaulting to {@link SmellType#OTHER}
      */
     SmellType category() default SmellType.OTHER;
-
-    /**
-     * Severity of the issue.
-     */
-    enum Level {
-        /** Readability issue with little functional risk. */
-        LOW,
-        /** Confusing code that is likely to cause misunderstandings. */
-        MEDIUM,
-        /** High-risk or error-prone code that should be addressed soon. */
-        HIGH
-    }
-
-    /**
-     * Category of the code smell.
-     */
-    enum SmellType {
-        NAMING,
-        COMPLEXITY,
-        SIDE_EFFECT,
-        CONCURRENCY,
-        MAGIC_VALUE,
-        OTHER
-    }
 }
