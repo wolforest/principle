@@ -16,6 +16,11 @@ import java.lang.annotation.Target;
  * surface ambiguities that should be renamed, simplified, or documented. All members
  * are optional, so a bare {@code @WTF} can simply mark the spot.
  *
+ * <p>When the smell has a name, prefer the dedicated annotations in this
+ * package: {@link GodClass}, {@link LongMethod}, {@link LongParameterList},
+ * {@link FeatureEnvy}, {@link PrimitiveObsession}, and {@link MagicValue}.
+ * Keep {@code @WTF} for the smells you cannot name yet.
+ *
  * <p>Example:
  * <pre>{@code
  * @WTF(
@@ -41,8 +46,9 @@ import java.lang.annotation.Target;
     ElementType.PARAMETER,
     ElementType.LOCAL_VARIABLE
 })
-@Retention(RetentionPolicy.RUNTIME)
+@Retention(RetentionPolicy.SOURCE)
 @Documented
+@BadSmell
 public @interface WTF {
     /**
      * The question a reader would ask about this code. Optional; when left
